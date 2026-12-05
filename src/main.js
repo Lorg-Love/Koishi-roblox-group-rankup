@@ -44,7 +44,7 @@ async function getUserMembershipId(targetUserId, groupId, apiKey) {
         }
     });
 
-    console.log(response.status !== 200 ? String(response.Status) + response.statusText : "Request ok. Code 200.");
+    console.log(response.status !== 200 ? String(response.Status) + response.statusText : "请求成功，状态码 200。");
     let data = await response.json();
 
     if (response.status !== 200) {
@@ -87,7 +87,7 @@ async function getUserMembershipId(targetUserId, groupId, apiKey) {
         });
 
         if (!newResponse.ok) { //if it failed for whatever reason
-            warn("Failed to retrieve subsequent pages. Error code:", newResponse.status);
+            warn("获取后续分页失败，错误码：", newResponse.status);
             break;
         };
 
@@ -112,7 +112,7 @@ async function updateUserRole(targetRoleId, targetMembershipId, groupId, apiKey)
     let data2 = await response2.json();
 
     if (response2.status !== 200) {
-        return "调整失败,报错:" + data2.message;
+        return "调整失败，错误：" + data2.message;
     } else {
         return "调整成功，请检查群组";
     };
@@ -144,7 +144,7 @@ async function isaddroleupdateUserRole(targetRoleId, targetMembershipId, groupId
     let data2 = await response2.json();
     console.log(data2);
     if (response2.status !== 200) {
-        return "调整失败,报错:" + data2.message;
+        return "调整失败，错误：" + data2.message;
     } else {
         return "调整成功，请检查群组";
     };
@@ -152,8 +152,8 @@ async function isaddroleupdateUserRole(targetRoleId, targetMembershipId, groupId
 
 export async function updateRoleProcess(userId, roleName, groupId, apiKey) {
     if (!userId || !roleName || !groupId) {
-        console.log('参数无效:', { userId, roleName, groupId, apiKey });
-        return "调整失败,参数无效";
+        console.log('参数无效：', { userId, roleName, groupId, apiKey });
+        return "调整失败：参数无效";
     }
     let roleId = await getGroupRoleId(roleName, groupId, apiKey);
     let membershipId = await getUserMembershipId(userId, groupId, apiKey);
@@ -164,8 +164,8 @@ export async function updateRoleProcess(userId, roleName, groupId, apiKey) {
 
 export async function isaddroleupdateRoleProcess(userId, roleName, groupId, apiKey) {
     if (!userId || !roleName || !groupId) {
-        console.log('参数无效:', { userId, roleName, groupId, apiKey });
-        return "调整失败,参数无效";
+        console.log('参数无效：', { userId, roleName, groupId, apiKey });
+        return "调整失败：参数无效";
     }
     console.log(groupId);
     let roleId = await getGroupRoleId(roleName, groupId, apiKey);
