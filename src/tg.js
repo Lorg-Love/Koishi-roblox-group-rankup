@@ -6,7 +6,7 @@ async function getUserMembershipId(targetUserId,groupId,apiKey) {
         }
     });
 
-    console.log(response.status!==200?String(response.Status) + response.statusText:"Request ok. Code 200.");
+    console.log(response.status!==200?String(response.Status) + response.statusText:"请求成功，状态码 200。");
     let data = await response.json();
 
     if (response.status !== 200) {
@@ -46,7 +46,7 @@ async function getUserMembershipId(targetUserId,groupId,apiKey) {
         });
 
         if (!newResponse.ok) { //if it failed for whatever reason
-            warn("Failed to retrieve subsequent pages. Error code:", newResponse.status);
+            warn("获取后续分页失败，错误码：", newResponse.status);
             break;
         };
 
@@ -71,7 +71,7 @@ async function updateUserRole(targetMembershipId,groupId,apiKey) {
     let data = await response.json();
 
     if (response.status !== 200) {
-        return "通过失败,报错" + data.message;
+        return "通过失败，错误：" + data.message;
     } else {
        return "通过成功，请检查群组";
     };
