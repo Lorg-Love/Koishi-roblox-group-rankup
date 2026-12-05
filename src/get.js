@@ -18,7 +18,7 @@ export async function GetUser(user_id,apiKey) {
         }
     });
     //https://friends.roblox.com/v1/my/friends/count
-    console.log(response.status!==200?String(response.Status) + response.statusText:"OK");
+    console.log(response.status!==200?String(response.Status) + response.statusText:"请求成功");
     let data = await response.json();
     let sa = await s.json();
     let fs = await f.json();
@@ -42,6 +42,6 @@ export async function GetUser(user_id,apiKey) {
    }
 
    // console.log(fs)
-    let xx = "玩家用户名:\n"+data.name+"\n玩家昵称:\n"+data.displayName+"\n玩家简介:\n"+data.about+"\n创建时间:\n"+data.createTime+"\n用户语言:\n"+data.locale+"\n是否验证:\n"+ver+"\n是否拥有Premium:\n"+pr+"\n拥有好友位数:\n"+fs.count+"位\n"
+    let xx = "玩家用户名:\n"+data.name+"\n玩家昵称:\n"+data.displayName+"\n玩家简介:\n"+data.about+"\n创建时间:\n"+data.createTime+"\n用户语言:\n"+data.locale+"\n是否验证:\n"+ver+"\n是否拥有 Premium:\n"+pr+"\n好友数量:\n"+fs.count+"\n"
     return xx
 };
